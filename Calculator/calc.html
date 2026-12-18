@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My Attractive Calculator</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+
+		body {
+			background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			min-height: 100vh;
+		}
+
+		/* Main Calculator Box */
+		.calculator {
+			background-color: #1e293b;
+			padding: 24px;
+			border-radius: 18px;
+			box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+			width: 320px;
+		}
+
+		/* Display Screen Container */
+		.display-box {
+			background-color: #0f172a;
+			padding: 16px;
+			border-radius: 12px;
+			margin-bottom: 18px;
+			text-align: right;
+			border: 1px solid #334155;
+		}
+
+		/* Top Screen showing: 23 + 56 */
+		#screen {
+			color: #94a3b8;
+			font-size: 18px;
+			min-height: 26px;
+			word-wrap: break-word;
+		}
+
+		/* Bottom Result Screen */
+		#result {
+			color: #38bdf8;
+			font-size: 26px;
+			font-weight: 700;
+			margin-top: 8px;
+			padding-top: 8px;
+			border-top: 1px solid #1e293b;
+			min-height: 36px;
+		}
+
+		/* Buttons Grid (4 Columns) */
+		.btn-grid {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 12px;
+		}
+
+		button {
+			padding: 16px 10px;
+			font-size: 18px;
+			font-weight: 700;
+			border: none;
+			border-radius: 10px;
+			cursor: pointer;
+			background-color: #334155;
+			color: #f8fafc;
+			transition: background-color 0.2s ease, transform 0.1s ease;
+		}
+
+		button:hover {
+			background-color: #475569;
+		}
+
+		button:active {
+			transform: scale(0.95);
+		}
+
+		/* Operator Buttons (+, -, *, /, %) */
+		.ope-btn {
+			background-color: #2563eb;
+			color: #ffffff;
+		}
+
+		.ope-btn:hover {
+			background-color: #1d4ed8;
+		}
+
+		/* Clear & Cross Buttons */
+		.clear-btn {
+			background-color: #dc2626;
+			color: #ffffff;
+		}
+
+		.clear-btn:hover {
+			background-color: #b91c1c;
+		}
+
+		/* Equal (=) Button spanning 2 columns */
+		.equal-btn {
+			background-color: #16a34a;
+			color: #ffffff;
+			grid-column: span 2;
+		}
+
+		.equal-btn:hover {
+			background-color: #15803d;
+		}
+	</style>
+</head>
+<body>
+
+	<div class="calculator">
+		<!-- Screen Area -->
+		<div class="display-box">
+			<div id="screen"></div>
+			<div id="result">Result: 0</div>
+		</div>
+
+		<!-- All Calculator Buttons -->
+		<div class="btn-grid">
+			<button class="clear-btn" onclick="clearAll()">C</button>
+			<button class="clear-btn" onclick="cut()">⌫</button>
+			<button class="ope-btn" onclick="setOpe('%')">%</button>
+			<button class="ope-btn" onclick="setOpe('/')">/</button>
+
+			<button onclick="addNum('7')">7</button>
+			<button onclick="addNum('8')">8</button>
+			<button onclick="addNum('9')">9</button>
+			<button class="ope-btn" onclick="setOpe('*')">*</button>
+
+			<button onclick="addNum('4')">4</button>
+			<button onclick="addNum('5')">5</button>
+			<button onclick="addNum('6')">6</button>
+			<button class="ope-btn" onclick="setOpe('-')">-</button>
+
+			<button onclick="addNum('1')">1</button>
+			<button onclick="addNum('2')">2</button>
+			<button onclick="addNum('3')">3</button>
+			<button class="ope-btn" onclick="setOpe('+')">+</button>
+
+			<button onclick="addNum('0')">0</button>
+			<button onclick="addNum('.')">.</button>
+			<button class="equal-btn" onclick="handleCal()">=</button>
+		</div>
+	</div>
+
+	<script>
+		// Teeno main variables (pehla number, doosra number, aur operator)
+		let no1 = "";
+		let no2 = "";
+		let ope = "";
+
+		// 1. Number buttons dabane par no1 ya no2 mein digit jodne ka function
+		function addNum(num) {
+			if (ope == "") {
+				no1 = no1 + num;
+			} else {
+				no2 = no2 + num;
+			}
+			document.getElementById('screen').innerHTML = no1 + " " + ope + " " + no2;
+		}
+
+		// 2. Operator (+, -, *, /, %) set karne ka function
+		function setOpe(operator) {
+			if (no1 != "") {
+				ope = operator;
+				document.getElementById('screen').innerHTML = no1 + " " + ope + " " + no2;
+			}
+		}
+
+		// 3. '=' dabane par if / else if se calculation karne ka function
+		function handleCal() {
+			// parseFloat lagaya hai taaki point (.) wale numbers bhi calculate ho sakein
+			let number1 = parseFloat(no1);
+			let number2 = parseFloat(no2);
+			let total = 0;
+
+			if (ope == '+') {
+				total = number1 + number2;
+			}
+			else if (ope == '-') {
+				total = number1 - number2;
+			}
+			else if (ope == '*') {
+				total = number1 * number2;
+			}
+			else if (ope == '/') {
+				if (number2 == 0) {
+					total = "Error";
+				} else {
+					total = number1 / number2;
+				}
+			}
+			else if (ope == '%') {
+				total = number1 % number2;
+			}
+			else {
+				total = "Error";
+			}
+
+			// Result ko neeche wale box mein dikhayein
+			document.getElementById('result').innerHTML = "Result: " + total;
+		}
+
+		// 4. Cross (⌫) button se aakhiri galat digit hatane ka function
+		function cut() {
+			if (no2 != "") {
+				no2 = no2.slice(0, -1);
+			} else if (ope != "") {
+				ope = "";
+			} else {
+				no1 = no1.slice(0, -1);
+			}
+			document.getElementById('screen').innerHTML = no1 + " " + ope + " " + no2;
+		}
+
+		// 5. Clear (C) button se sab kuch reset karne ka function
+		function clearAll() {
+			no1 = "";
+			no2 = "";
+			ope = "";
+			document.getElementById('screen').innerHTML = "";
+			document.getElementById('result').innerHTML = "Result: 0";
+		}
+	</script>
+
+</body>
+</html>
+
+
